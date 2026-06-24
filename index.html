@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perhitungan Bonus Pembelian</title>
+
+    <style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:750px;
+    background:#ffffff;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#0f172a;
+    font-size:30px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+input{
+    width:100%;
+    padding:13px 15px;
+    border:2px solid #e2e8f0;
+    border-radius:12px;
+    font-size:15px;
+    transition:0.3s;
+}
+
+input:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 10px rgba(37,99,235,0.2);
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+}
+
+button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-hitung{
+    background:#2563eb;
+    color:white;
+}
+
+.btn-hitung:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.btn-reset{
+    background:#ef4444;
+    color:white;
+}
+
+.btn-reset:hover{
+    background:#dc2626;
+    transform:translateY(-2px);
+}
+
+.hasil{
+    margin-top:30px;
+    display:none;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:15px;
+    font-size:18px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tr:hover{
+    background:#eff6ff;
+}
+
+td:first-child{
+    font-weight:600;
+    width:40%;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🛒 Perhitungan Bonus Pembelian</h1>
+
+   <p style="text-align:center; color:#64748b; margin-bottom:25px;">
+    Masukkan data pembelian untuk menghitung total belanja, potongan bonus, dan total pembayaran.
+   </p>
+    <div class="form-group">
+        <label>Nama Pelanggan</label>
+        <input type="text" id="namaPelanggan">
+    </div>
+
+    <div class="form-group">
+        <label>Nama Produk</label>
+        <input type="text" id="namaProduk">
+    </div>
+
+    <div class="form-group">
+        <label>Harga Produk</label>
+        <input type="number" id="hargaProduk">
+    </div>
+
+    <div class="form-group">
+        <label>Jumlah Pembelian</label>
+        <input type="number" id="jumlahPembelian">
+    </div>
+
+    <div class="button-group">
+        <button class="btn-hitung" onclick="hitung()">Hitung</button>
+        <button class="btn-reset" onclick="resetForm()">Reset</button>
+    </div>
+
+    <div class="hasil" id="hasil">
+        <table>
+            <tr>
+                <th colspan="2">Hasil Perhitungan</th>
+            </tr>
+            <tr>
+                <td>Nama Pelanggan</td>
+                <td id="outNama"></td>
+            </tr>
+            <tr>
+                <td>Nama Produk</td>
+                <td id="outProduk"></td>
+            </tr>
+            <tr>
+                <td>Total Belanja</td>
+                <td id="outBelanja"></td>
+            </tr>
+            <tr>
+                <td>Potongan</td>
+                <td id="outPotongan"></td>
+            </tr>
+            <tr>
+                <td>Total Bayar</td>
+                <td id="outBayar"></td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<script>
+function hitung() {
+
+    let nama = document.getElementById("namaPelanggan").value;
+    let produk = document.getElementById("namaProduk").value;
+    let harga = document.getElementById("hargaProduk").value;
+    let jumlah = document.getElementById("jumlahPembelian").value;
+
+    // Validasi
+    if(nama === "" || produk === "" || harga === "" || jumlah === ""){
+        alert("Semua input wajib diisi!");
+        return;
+    }
+
+    if(isNaN(harga) || isNaN(jumlah)){
+        alert("Harga Produk dan Jumlah Pembelian harus berupa angka!");
+        return;
+    }
+
+    harga = parseFloat(harga);
+    jumlah = parseInt(jumlah);
+
+    let totalBelanja = harga * jumlah;
+    let potongan = 0;
+
+    if(totalBelanja >= 400000){
+        potongan = 50000;
+    }
+
+    let totalBayar = totalBelanja - potongan;
+
+    document.getElementById("outNama").innerHTML = nama;
+    document.getElementById("outProduk").innerHTML = produk;
+    document.getElementById("outBelanja").innerHTML =
+        "Rp " + totalBelanja.toLocaleString("id-ID");
+
+    document.getElementById("outPotongan").innerHTML =
+        "Rp " + potongan.toLocaleString("id-ID");
+
+    document.getElementById("outBayar").innerHTML =
+        "Rp " + totalBayar.toLocaleString("id-ID");
+
+    document.getElementById("hasil").style.display = "block";
+}
+
+function resetForm() {
+    document.getElementById("namaPelanggan").value = "";
+    document.getElementById("namaProduk").value = "";
+    document.getElementById("hargaProduk").value = "";
+    document.getElementById("jumlahPembelian").value = "";
+
+    document.getElementById("hasil").style.display = "none";
+}
+</script>
+
+</body>
+</html>
